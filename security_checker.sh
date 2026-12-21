@@ -1,5 +1,22 @@
 #!/bin/bash
 
+# Hanterar argument
+if [ "${1:-}" = "--help" ]; then
+    echo "Security Compliance Checker"
+    echo "Användning: bash security_checker.sh [--help | --version]"
+    echo "--help    Visar hjälp"
+    echo "--version Visar programmets version"
+    exit 0
+
+elif [ "${1:-}" = "--version" ]; then
+    echo "Security Compliance Checker version 1.0"
+    exit 0
+
+elif [ -n "${1:-}" ]; then
+    echo "FEL: Okänt argument: $1"
+    exit 1
+fi
+
 # Funktion som visar programmets välkomsttext
 visa_banner() {
     echo "================================"

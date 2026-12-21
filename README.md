@@ -30,5 +30,40 @@ Följande funktioner finns hittills:
 
 - Visning av programmets namn
 - Visning av datorns namn
-- Grundläggande kontroll av UFW
-- Testscript för brandväggsstatus
+- Kontroll av UFW:s tillgänglighet och status
+- Kontroll av SSH-inställningen PermitRootLogin
+- Felhantering för saknade verktyg och misslyckade kontroller
+- Stöd för --help och --version
+- Hantering av ogiltiga argument
+- Separata testscript för brandvägg och SSH
+
+## 3. Användning och flaggor
+
+Security Compliance Checker kan köras från
+terminalen i en Linux-miljö.
+
+### Kör säkerhetskontrollerna
+
+```bash
+bash security_checker.sh
+```
+
+### Visa hjälp
+
+```bash
+bash security_checker.sh --help
+```
+
+### Visa version
+
+```bash
+bash security_checker.sh --version
+```
+
+### Ogiltiga argument
+
+```bash
+bash security_checker.sh --test
+```
+
+Programmet visar ett felmeddelande och avslutas med exit-kod 1.
