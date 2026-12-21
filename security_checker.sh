@@ -13,14 +13,6 @@ visa_systeminfo() {
     echo "Datorns namn är: $datornamn"
 }
 
-# Kontrollerar om UFW finns tillgängligt
-kontrollera_brandvagg() {
-    if command -v ufw > /dev/null 2>&1; then
-        echo "UFW finns installerat"
-    else
-        echo "UNKNOWN: UFW kunde inte hittas"
-    fi
-}
 
 # Kontrollerar om UFW finns och är aktivt
 kontrollera_brandvagg() {
@@ -32,8 +24,7 @@ kontrollera_brandvagg() {
     fi
 
     # Hämta UFW-status
-    status=$(sudo ufw status 2>/dev/null)
-    if [ $? -ne 0 ]; then
+    if ! status=$(sudo ufw status 2>/dev/null); then
     echo "UNKNOWN: Kunde inte läsa UFW-status"
     return
 fi
