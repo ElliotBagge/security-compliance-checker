@@ -50,9 +50,40 @@ fi
     fi
 }
 
+# Kontrollerar SSH-serverns root-inloggning
+kontrollera_ssh() {
+    echo "Kontrollerar SSH-konfiguration..."
+
+    if [ ! -f /etc/ssh/sshd_config ]; then
+        echo "UNKNOWN: SSH-konfiguration saknas"
+        return
+    fi
+
+    if ! ssh_config=$(sudo sshd -T 2>/dev/null); then
+    echo "UNKNOWN: Kunde inte läsa SSH-konfigurationen"
+    return
+fi
+
+ssh_status=$(echo "$ssh_config" | grep -i "^permitrootlogin ")
+    echo "SSH-inställning: $ssh_status"
+
+    if [ "${ssh_status,,}" = "permitrootlogin no" ]; then
+    echo "PASS: Root-inloggning är avstängd"
+elif [ "${ssh_status,,}" = "permitrootlogin yes" ]; then
+    echo "FAIL: Root-inloggning är tillåten"
+elif [ "${ssh_status,,}" = "permitrootlogin prohibit-password" ]; then
+    echo "FAIL: Root-inloggning med SSH-nyckel kan vara tillåten"
+else
+    echo "UNKNOWN: Kunde inte tolka SSH-inställningen"
+fi
+
+
+
+}
 
 
 visa_banner
 visa_systeminfo
 kontrollera_brandvagg
+kontrollera_ssh
 
