@@ -85,8 +85,27 @@ else
     echo "UNKNOWN: Kunde inte tolka SSH-inställningen"
 fi
 
+}
 
+# Kontrollerar tillgängliga paketuppdateringar
+kontrollera_uppdateringar() {
+    echo "Kontrollerar systemuppdateringar..."
 
+    if ! command -v apt >/dev/null 2>&1; then
+        echo "UNKNOWN: APT finns inte installerat"
+        return
+    fi
+if ! apt list --upgradable >/dev/null 2>&1; then
+    echo "UNKNOWN: Kunde inte kontrollera systemuppdateringar"
+    return
+fi
+    antal=$(apt list --upgradable 2>/dev/null | grep -c 'upgradable from:')
+
+    if [ "$antal" -gt 0 ]; then
+        echo "FAIL: Det finns $antal tillgängliga uppdateringar"
+    else
+        echo "PASS: Inga tillgängliga uppdateringar"
+    fi
 }
 
 
@@ -94,4 +113,5 @@ visa_banner
 visa_systeminfo
 kontrollera_brandvagg
 kontrollera_ssh
+kontrollera_uppdateringar
 
