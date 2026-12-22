@@ -95,11 +95,11 @@ kontrollera_uppdateringar() {
         echo "UNKNOWN: APT finns inte installerat"
         return
     fi
-if ! apt list --upgradable >/dev/null 2>&1; then
+if ! resultat=$(apt list --upgradable 2>/dev/null); then
     echo "UNKNOWN: Kunde inte kontrollera systemuppdateringar"
     return
 fi
-    antal=$(apt list --upgradable 2>/dev/null | grep -c 'upgradable from:')
+    antal=$(printf '%s\n' "$resultat" | grep -c 'upgradable from:')
 
     if [ "$antal" -gt 0 ]; then
         echo "FAIL: Det finns $antal tillgängliga uppdateringar"
