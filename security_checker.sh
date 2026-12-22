@@ -144,6 +144,12 @@ else
 fi
 
 if [ "$fil" = "/etc/shadow" ]; then
+grupp=$(stat -c "%G" "$fil")
+if (( (8#$rattigheter & 8#040) != 0 )) && [ "$grupp" != "shadow" ]; then
+    echo "FAIL: /etc/shadow är läsbar för en otillåten grupp: $grupp"
+else
+    echo "PASS: /etc/shadow har godkända grupprättigheter"
+fi
     if (( (8#$rattigheter & 8#004) != 0 )); then
         echo "FAIL: /etc/shadow är läsbar för övriga användare"
     else
