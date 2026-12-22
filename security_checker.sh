@@ -108,10 +108,65 @@ fi
     fi
 }
 
+# Kontrollerar filrättigheter för viktiga systemfiler
+kontrollera_filrattigheter() {
+    echo "Kontrollerar filrättigheter för viktiga systemfiler..."
+    for fil in /etc/passwd /etc/shadow /etc/group; do
+    echo "Undersöker fil: $fil"
+
+    if [ ! -f "$fil" ]; then
+        echo "UNKNOWN: $fil finns inte"
+        continue
+    fi
+
+if ! rattigheter=$(stat -c "%a" "$fil" 2>/dev/null); then
+    echo "UNKNOWN: Kunde inte läsa rättigheterna för $fil"
+    continue
+fi
+
+echo "Rättigheter för $fil: $rattigheter"
+
+if ! agare=$(stat -c "%U" "$fil" 2>/dev/null); then
+    echo "UNKNOWN: Kunde inte läsa ägare för $fil"
+    continue
+fi
+
+if [ "$agare" != "root" ]; then
+    echo "FAIL: $fil ägs av $agare istället för root"
+else
+    echo "PASS: $fil ägs av root"
+fi
+
+if (( (8#$rattigheter & 8#022) != 0 )); then
+    echo "FAIL: $fil har osäkra skrivrättigheter"
+else
+    echo "PASS: $fil har inga osäkra skrivrättigheter"
+fi
+
+if [ "$fil" = "/etc/shadow" ]; then
+grupp=$(stat -c "%G" "$fil")
+if (( (8#$rattigheter & 8#040) != 0 )) && [ "$grupp" != "shadow" ]; then
+    echo "FAIL: /etc/shadow är läsbar för en otillåten grupp: $grupp"
+else
+    echo "PASS: /etc/shadow har godkända grupprättigheter"
+fi
+    if (( (8#$rattigheter & 8#004) != 0 )); then
+        echo "FAIL: /etc/shadow är läsbar för övriga användare"
+    else
+        echo "PASS: /etc/shadow är inte läsbar för övriga användare"
+    fi
+fi
+
+
+done
+  
+}
+
 
 visa_banner
 visa_systeminfo
 kontrollera_brandvagg
 kontrollera_ssh
 kontrollera_uppdateringar
+kontrollera_filrattigheter
 

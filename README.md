@@ -38,6 +38,11 @@ Följande funktioner finns hittills:
 - Separata testscript för brandvägg och SSH
 - Kontroll av tillgängliga systemuppdateringar via APT
 - Rapportering av PASS, FAIL och UNKNOWN för systemuppdateringar
+- Kontroll av filrättigheter för /etc/passwd, /etc/shadow och /etc/group
+- Kontroll av att viktiga systemfiler ägs av root
+- Identifiering av osäkra skrivrättigheter
+- Kontroll av att övriga användare inte kan läsa /etc/shadow
+- Felhantering om filer saknas eller inte kan kontrolleras
 
 ## 3. Användning och flaggor
 
