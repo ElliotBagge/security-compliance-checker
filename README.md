@@ -36,6 +36,8 @@ Följande funktioner finns hittills:
 - Stöd för --help och --version
 - Hantering av ogiltiga argument
 - Separata testscript för brandvägg och SSH
+- Kontroll av tillgängliga systemuppdateringar via APT
+- Rapportering av PASS, FAIL och UNKNOWN för systemuppdateringar
 
 ## 3. Användning och flaggor
 
