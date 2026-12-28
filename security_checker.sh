@@ -1,5 +1,11 @@
 #!/bin/bash
 
+# Kontrollera antalet argument
+if (( $# > 1 )); then
+    echo "FEL: Ange högst ett argument åt gången." >&2
+    exit 2
+fi
+
 # Hanterar argument
 if [ "${1:-}" = "--help" ]; then
     echo "Security Compliance Checker"
