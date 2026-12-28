@@ -74,3 +74,40 @@ bash security_checker.sh --test
 ```
 
 Programmet visar ett felmeddelande och avslutas med exit-kod 1.
+
+## 4. Statushantering och exitkoder
+
+Security Compliance Checker använder en gemensam
+statushantering för att sammanfatta resultaten från
+alla säkerhetskontroller.
+
+Funktionen update_status() uppdaterar variabeln
+overall_status beroende på kontrollernas resultat.
+
+Programmet använder följande exitkoder:
+
+- 0 (PASS): Alla säkerhetskontroller är godkända.
+- 1 (FAIL): Minst en säkerhetskontroll har upptäckt ett problem.
+- 2 (UNKNOWN): Minst en kontroll kunde inte genomföras
+  och inga FAIL-resultat har registrerats.
+
+FAIL har högst prioritet, följt av UNKNOWN och PASS.
+
+Exitkoderna gör det möjligt att använda skriptet
+i automatiserade säkerhetskontroller och andra
+administrativa verktyg.
+
+## 5. Testning
+
+Följande tester har genomförts:
+
+- Bash-syntax kontrollerad med bash -n.
+- Skriptet har körts i Kali Linux.
+- Kontroll av systemuppdateringar identifierade
+  174 tillgängliga uppdateringar och rapporterade FAIL.
+- Skriptet avslutades med exitkod 1 när
+  säkerhetsproblem upptäcktes.
+- Filrättigheter för /etc/passwd, /etc/shadow
+  och /etc/group har kontrollerats.
+
+Exitkoderna 0 och 2 behöver fortfarande testas separat.
