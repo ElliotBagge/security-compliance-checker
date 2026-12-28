@@ -110,4 +110,11 @@ Följande tester har genomförts:
 - Filrättigheter för /etc/passwd, /etc/shadow
   och /etc/group har kontrollerats.
 
-Exitkoderna 0 och 2 behöver fortfarande testas separat.
+Samtliga tre exitkoder har verifierats:
+
+- Exitkod 0 (PASS): Godkänd i isolerat test av statuslogiken.
+- Exitkod 1 (FAIL): Godkänd vid körning av hela skriptet.
+- Exitkod 2 (UNKNOWN): Godkänd i isolerat test av statuslogiken.
+
+Fullständiga integrationstester av PASS och UNKNOWN
+återstår.
