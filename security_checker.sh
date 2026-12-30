@@ -210,3 +210,9 @@ kontrollera_filrattigheter
 
 # Avsluta med den samlade säkerhetsstatusen
 exit "$overall_status"
+
+# Om alla kontroller är godkända blir exit-koden 0.
+
+# Om minst en kontroll ger FAIL blir exit-koden 1.
+
+# Om ingen kontroll ger FAIL men minst en ger UNKNOWN blir exit-koden 2.
