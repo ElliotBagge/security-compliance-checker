@@ -23,6 +23,12 @@ elif [ -n "${1:-}" ]; then
     exit 1
 fi
 
+# Kontrollera att skriptet körs på Linux
+if [ "$(uname -s)" != "Linux" ]; then
+    echo "FEL: Security Compliance Checker kräver Linux." >&2
+    exit 2
+fi
+
 # Samlad status för säkerhetskontrollerna
 overall_status=0
 
