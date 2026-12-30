@@ -128,3 +128,13 @@ på andra Linux-distributioner.
 
 Funktionalitet och kompatibilitet med andra Linux-miljöer
 kan därför inte garanteras.
+
+## Skärmdump från testkörning
+
+Följande skärmdump visar Security Compliance Checker
+vid körning i Kali Linux.
+
+Skriptet visar resultaten från säkerhetskontrollerna
+som PASS, FAIL och UNKNOWN.
+
+![Testkörning av Security Compliance Checker i Kali Linux](security_checker_test.png)
