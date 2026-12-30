@@ -138,3 +138,86 @@ Skriptet visar resultaten från säkerhetskontrollerna
 som PASS, FAIL och UNKNOWN.
 
 ![Testkörning av Security Compliance Checker i Kali Linux](security_checker_test.png)
+
+## Flödesschema
+
+Flödesschemat visar hur Security Compliance Checker
+arbetar från start till slut.
+
+```mermaid
+flowchart TD
+    A([Start]) --> B{Kontrollera argument}
+    B -->|--help| C[Visa hjälptext]
+    B -->|--version| D[Visa version]
+    B -->|Ogiltiga argument| E[Visa felmeddelande]
+    B -->|Inga argument| F[Visa programnamn och datornamn]
+
+    C --> Z([Avsluta])
+    D --> Z
+    E --> Z
+
+    F --> G[Kontrollera UFW-brandvägg]
+    G --> H[Kontrollera SSH-konfiguration]
+    H --> I[Kontrollera systemuppdateringar]
+    I --> J[Kontrollera filrättigheter]
+    J --> K[Sammanställ säkerhetsstatus]
+
+    K --> L{Resultat}
+    L -->|PASS| M[Exitkod 0]
+    L -->|FAIL| N[Exitkod 1]
+    L -->|UNKNOWN| O[Exitkod 2]
+
+    M --> Z
+    N --> Z
+    O --> Z
+```
+
+## Systemkrav och installation
+
+### Systemkrav
+
+Security Compliance Checker är utvecklat för Linux-system
+och har endast testats i Kali Linux.
+
+Skriptet använder följande verktyg:
+
+- Bash för att köra skriptet.
+- UFW för att kontrollera brandväggens status.
+- OpenSSH Server för att kontrollera SSH-konfigurationen.
+- APT för att kontrollera tillgängliga systemuppdateringar.
+- Standardverktyg som grep, stat och hostname.
+
+Vissa säkerhetskontroller kräver administratörsbehörighet.
+
+Om ett verktyg saknas eller en kontroll inte kan genomföras
+rapporterar skriptet UNKNOWN där detta hanteras.
+
+### Installation
+
+Klona projektet från GitHub:
+
+```bash
+git clone git@github.com:ElliotBagge/security-compliance-checker.git
+```
+
+Gå till projektmappen:
+
+```bash
+cd security-compliance-checker
+```
+
+Kör skriptet:
+
+```bash
+sudo bash security_checker.sh
+```
+
+Skriptet genomför säkerhetskontrollerna och presenterar
+resultaten som PASS, FAIL eller UNKNOWN.
+
+### Begränsningar
+
+Skriptet har endast testats i Kali Linux.
+
+Kompatibilitet med andra Linux-distributioner har
+inte verifierats.
