@@ -118,3 +118,13 @@ Samtliga tre exitkoder har verifierats:
 
 Fullständiga integrationstester av PASS och UNKNOWN
 återstår.
+
+## Testmiljö
+
+Security Compliance Checker har utvecklats och testats i Kali Linux.
+
+Skriptet är endast verifierat i denna miljö och har inte testats
+på andra Linux-distributioner.
+
+Funktionalitet och kompatibilitet med andra Linux-miljöer
+kan därför inte garanteras.
